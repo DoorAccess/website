@@ -1,69 +1,84 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import type { Metadata } from "next";
+import Link from "next/link";
+import Story from "@/components/Story";
+import Icon, { type IconName } from "@/components/Icon";
+import { JsonLd } from "@/components/Page";
+import { Compare, Cta, Faq, UseCases } from "@/components/Sections";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/", type: "website", siteName: site.name, title: site.title, description: site.description, locale: site.locale },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#org`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/icon.svg`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${site.url}/#org` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: site.name,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Android",
+      description: site.description,
+      url: site.url,
+      publisher: { "@id": `${site.url}/#org` },
+      featureList: [
+        "Face recognition check-in at the door",
+        "Automatic door unlock with an electric lock",
+        "Live headcount for every office",
+        "Multi-branch organisation, office, door and device management",
+      ],
+    },
+  ],
+};
+
+const explore: { href: string; icon: IconName; tone: string; t: string; d: string }[] = [
+  { href: "/how-it-works", icon: "scan", tone: "pista", t: "How it works", d: "Four steps from a blank account to a door that runs itself." },
+  { href: "/features", icon: "sliders", tone: "powder", t: "Features", d: "Attendance, door access, live dashboard and multi-branch admin." },
+  { href: "/solutions", icon: "building", tone: "lemon", t: "Solutions", d: "How offices, co-working, clinics and shops use Lock&Key." },
+  { href: "/compare", icon: "shield", tone: "blush", t: "Why switch", d: "What registers and keys really cost you, side by side." },
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <JsonLd data={jsonLd} />
+      <Story />
+      <section className="block block-white" aria-labelledby="explore-h">
+        <div className="wrap">
+          <p className="eyebrow">Explore</p>
+          <h2 className="h2" id="explore-h">Everything about <b>Lock&amp;Key.</b></h2>
+          <div className="explore">
+            {explore.map((e) => (
+              <Link key={e.href} href={e.href} className="ex-card">
+                <span className={`ic tone-${e.tone}`}><Icon name={e.icon} /></span>
+                <h3>{e.t}</h3>
+                <p>{e.d}</p>
+                <span className="ex-go" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+              </Link>
+            ))}
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+      <UseCases white={false} />
+      <Compare teaser />
+      <Faq limit={4} />
+      <Cta />
+    </>
   );
 }

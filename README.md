@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lock&Key website
 
-## Getting Started
+Marketing site for Lock&Key: face-recognition check-in, door unlock and live attendance.
+Built with Next.js (App Router, TypeScript) and plain CSS in the "Quiet Paper" brand style.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before deploying
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy `.env.example` to `.env.local` (or set it in your host) and set `NEXT_PUBLIC_SITE_URL` to the live domain.
+   Canonical URLs, `sitemap.xml`, `robots.txt`, the social share card and structured data all use it.
+2. Replace the demo contact link in `src/components/Sections.tsx` (`mailto:hello@example.com`).
+3. Check the copy in `src/lib/content.ts` (steps, FAQ, comparison prices).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+| Path | What it is |
+|---|---|
+| `src/lib/site.ts` | Site name, title, description, keywords, URL |
+| `src/lib/content.ts` | All page copy: story steps, FAQ, use cases, comparison |
+| `src/components/Story.tsx` | Scroll story: text on the left, sticky 3D phone on the right |
+| `src/components/Phone.tsx` | The 3D phone frame (tilt, fit-to-height) |
+| `src/components/Screens.tsx` | The 7 app screens shown inside the phone |
+| `src/components/Sections.tsx` | Who it's for, comparison, FAQ, call to action, footer |
+| `src/app/layout.tsx` | Metadata (title, description, Open Graph, Twitter, robots) |
+| `src/app/page.tsx` | Page + JSON-LD structured data (Organization, WebSite, SoftwareApplication, FAQPage) |
+| `src/app/opengraph-image.tsx` | Generated 1200×630 social share image |
+| `src/app/robots.ts`, `sitemap.ts`, `manifest.ts`, `icon.svg` | Crawlers, sitemap, PWA manifest, favicon |
 
-To learn more about Next.js, take a look at the following resources:
+## Responsive behaviour
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Desktop (over 900px): text scrolls on the left; one 3D phone stays pinned on the right, follows the mouse and changes screen per step. It scales to fit the window height.
+- Tablet and phone: each step shows its own phone under the text, and the menu collapses into a button.
