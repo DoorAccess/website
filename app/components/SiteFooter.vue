@@ -6,7 +6,7 @@ import { navLinks, solutions } from '~/data/pages'
   <footer class="footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <NuxtLink class="logo" to="/"><span class="mark" aria-hidden="true" />Lock&amp;Key</NuxtLink>
+        <NuxtLink class="logo" to="/"><span class="mark" aria-hidden="true" />Shakshat</NuxtLink>
         <p>Face check-in, automatic door unlock and live attendance for offices, from one tablet at the door.</p>
       </div>
       <nav class="footer-col" aria-label="Product">
@@ -24,7 +24,7 @@ import { navLinks, solutions } from '~/data/pages'
       </nav>
     </div>
     <div class="wrap footer-base">
-      <span>© 2026 Lock&amp;Key</span>
+      <span>© 2026 Shakshat</span>
       <span>Made for teams who walk through a door to work.</span>
     </div>
   </footer>

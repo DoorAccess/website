@@ -21,9 +21,9 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 <template>
   <header class="nav" :class="{ scrolled, open }">
     <div class="wrap nav-row">
-      <NuxtLink class="logo" to="/" aria-label="Lock&amp;Key home">
+      <NuxtLink class="logo" to="/" aria-label="Shakshat home">
         <span class="mark" aria-hidden="true" />
-        Lock&amp;Key
+        Shakshat
       </NuxtLink>
       <nav class="nav-links" aria-label="Main">
         <NuxtLink v-for="l in navLinks" :key="l.href" :to="l.href" :class="{ on: isOn(l.href) }">{{ l.label }}</NuxtLink>

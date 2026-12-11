@@ -18,7 +18,7 @@ onBeforeUnmount(() => io?.disconnect())
 </script>
 
 <template>
-  <section id="how" class="story" aria-label="How Lock&amp;Key works">
+  <section id="how" class="story" aria-label="How Shakshat works">
     <div class="wrap story-grid">
       <div ref="stepsEl" class="steps">
         <article

@@ -6,7 +6,9 @@ const found = getSolution(slug)
 if (!found) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 
 const s = found
-const others = solutions.filter((o) => o.slug !== s.slug)
+// The next three industries after this one.
+const at = solutions.indexOf(s)
+const others = [1, 2, 3].map((n) => solutions[(at + n) % solutions.length]!)
 
 usePageSeo({
   title: s.metaTitle,
@@ -37,14 +39,14 @@ usePageSeo({
     <section class="block block-white" aria-labelledby="pain-h">
       <div class="wrap two-col">
         <div>
-          <p class="eyebrow">Sound familiar?</p>
+          <p class="eyebrow">The problem</p>
           <h2 id="pain-h" class="h2">The way it <b>works today.</b></h2>
           <ul class="ticks bad">
             <li v-for="p in s.pains" :key="p"><UiIcon name="x" :size="18" />{{ p }}</li>
           </ul>
         </div>
         <figure class="scene">
-          <span class="scene-tag"><i />A morning with Lock&amp;Key</span>
+          <span class="scene-tag"><i />A morning with Shakshat</span>
           <blockquote>{{ s.scene }}</blockquote>
         </figure>
       </div>
@@ -52,8 +54,8 @@ usePageSeo({
 
     <section class="block" aria-labelledby="gain-h">
       <div class="wrap">
-        <p class="eyebrow">What changes</p>
-        <h2 id="gain-h" class="h2">With Lock&amp;Key at <b>the door.</b></h2>
+        <p class="eyebrow">The solution</p>
+        <h2 id="gain-h" class="h2">With Shakshat at <b>the door.</b></h2>
         <div class="cards3">
           <div v-for="g in s.gains" :key="g.t" class="card">
             <span class="ic" :class="`tone-${s.tone}`"><UiIcon name="check" /></span>
@@ -66,7 +68,7 @@ usePageSeo({
 
     <section class="block block-white" aria-labelledby="other-h">
       <div class="wrap">
-        <p class="eyebrow">Other solutions</p>
+        <p class="eyebrow">Other industries</p>
         <h2 id="other-h" class="h2">Also built <b>for.</b></h2>
         <div class="cards3">
           <NuxtLink v-for="o in others" :key="o.slug" class="card card-link" :to="`/solutions/${o.slug}`">

@@ -4,7 +4,7 @@ import { featureGroups } from '~/data/pages'
 usePageSeo({
   title: 'Features: face attendance, door unlock and live headcount',
   description:
-    'Lock&Key features: face check-in with liveness, automatic door unlock, live headcount for every office and multi-branch admin, all from one tablet at the door.',
+    'Shakshat features: face check-in with liveness, automatic door unlock, live headcount for every office and multi-branch admin, all from one tablet at the door.',
   crumbs: [{ name: 'Features', path: '/features' }],
 })
 </script>

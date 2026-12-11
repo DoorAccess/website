@@ -1,6 +1,6 @@
-# Lock&Key website (Nuxt)
+# Shakshat website (Nuxt)
 
-Nuxt 4 version of the Lock&Key marketing site. Same pages, text and design as the Next.js site.
+Nuxt 4 version of the Shakshat marketing site. Same pages, text and design as the Next.js site.
 
 ## Run it
 

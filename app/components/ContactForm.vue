@@ -14,7 +14,7 @@ function onSubmit() {
     '',
     form.message.trim(),
   ].join('\n')
-  const subject = `Lock&Key demo: ${form.company.trim() || form.name.trim()}`
+  const subject = `Shakshat demo: ${form.company.trim() || form.name.trim()}`
   window.location.href = `mailto:${props.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   sent.value = true
 }

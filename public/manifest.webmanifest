@@ -1,6 +1,6 @@
 {
-  "name": "Lock&Key",
-  "short_name": "Lock&Key",
+  "name": "Shakshat",
+  "short_name": "Shakshat",
   "description": "Face check-in, automatic door unlock and live attendance from one tablet at the door.",
   "start_url": "/",
   "display": "standalone",

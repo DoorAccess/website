@@ -3,7 +3,7 @@ import { oldWayCosts, switchSteps } from '~/data/pages'
 
 usePageSeo({
   title: 'Registers and keys vs face check-in',
-  description: 'Paper registers and office keys compared with Lock&Key face check-in: proxy attendance, lost keys, admin time and live headcount, side by side.',
+  description: 'Paper registers and office keys compared with Shakshat face check-in: proxy attendance, lost keys, admin time and live headcount, side by side.',
   crumbs: [{ name: 'Why switch', path: '/compare' }],
 })
 </script>

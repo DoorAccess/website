@@ -17,3 +17,7 @@ export type IconName =
   | 'store'
   | 'menu'
   | 'shield'
+  | 'factory'
+  | 'book'
+  | 'bed'
+  | 'gym'

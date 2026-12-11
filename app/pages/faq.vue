@@ -3,7 +3,7 @@ import { faqs, type Faq } from '~/data/content'
 
 usePageSeo({
   title: 'FAQ: hardware, setup, face check-in and privacy',
-  description: 'Answers about Lock&Key: hardware, setup time, face check-in and liveness, electric locks, multiple offices and how face data is stored.',
+  description: 'Answers about Shakshat: hardware, setup time, face check-in and liveness, electric locks, multiple offices and how face data is stored.',
   crumbs: [{ name: 'FAQ', path: '/faq' }],
 })
 useSchemaOrg([

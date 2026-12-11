@@ -12,9 +12,9 @@ export type Step = {
 export const steps: Step[] = [
   {
     id: "home",
-    label: "Lock&Key",
+    label: "Shakshat",
     title: ["Your office door", "now knows who's in."],
-    body: "Lock&Key turns a tablet at your door into face check-in, automatic unlock and a live headcount. No registers, no keys, no \"mark me present\" messages.",
+    body: "Shakshat turns a tablet at your door into face check-in, automatic unlock and a live headcount. No registers, no keys, no \"mark me present\" messages.",
     glow: "#F3E6DF",
   },
   {
@@ -74,7 +74,7 @@ export const faqs: Faq[] = [
   {
     group: "Getting started",
     q: "What hardware do I need?",
-    a: "An Android tablet or phone at each door, running Lock&Key in device mode. If you want the door to unlock on its own, connect an electric lock through a relay. Attendance works even without a lock.",
+    a: "An Android tablet or phone at each door, running Shakshat in device mode. If you want the door to unlock on its own, connect an electric lock through a relay. Attendance works even without a lock.",
   },
   {
     group: "Face check-in",
@@ -89,7 +89,7 @@ export const faqs: Faq[] = [
   {
     group: "Data and privacy",
     q: "How is face data stored?",
-    a: "Lock&Key stores a face template, a set of numbers made from the face, linked only to your company's account. It is used to recognise people at your doors and for nothing else.",
+    a: "Shakshat stores a face template, a set of numbers made from the face, linked only to your company's account. It is used to recognise people at your doors and for nothing else.",
   },
   {
     group: "Doors and devices",
@@ -104,7 +104,7 @@ export const faqs: Faq[] = [
   {
     group: "Face check-in",
     q: "Do employees need to install anything?",
-    a: "No. Employees only look at the tablet at the door. The Lock&Key app is for the admins who set up offices and watch attendance.",
+    a: "No. Employees only look at the tablet at the door. The Shakshat app is for the admins who set up offices and watch attendance.",
   },
   {
     group: "Face check-in",
@@ -114,7 +114,7 @@ export const faqs: Faq[] = [
   {
     group: "Doors and devices",
     q: "Do I need an electric lock?",
-    a: "No. Without a lock, Lock&Key still records attendance at the door. Add an electric lock and relay when you want the door to open on a face match.",
+    a: "No. Without a lock, Shakshat still records attendance at the door. Add an electric lock and relay when you want the door to open on a face match.",
   },
   {
     group: "Doors and devices",
@@ -128,11 +128,15 @@ export const faqs: Faq[] = [
   },
 ];
 
-export const useCases = [
-  { key: "offices", title: "Offices", body: "Know who's in across every floor and branch, without a front-desk register.", ends: "Ends: proxy attendance", tone: "powder" },
-  { key: "coworking", title: "Co-working", body: "Members walk in with their face; you see live occupancy for every space.", ends: "Ends: shared door codes", tone: "blush" },
-  { key: "clinics", title: "Clinics", body: "Shift staff check in with their face, so every shift start is on record.", ends: "Ends: late-shift guesswork", tone: "pista" },
-  { key: "retail", title: "Retail branches", body: "One owner, many shops. Every branch's headcount on a single screen.", ends: "Ends: calling each store", tone: "lemon" },
+/* Real app screens, in /public/app. */
+export const appShots = [
+  { img: "account", title: "Create your account", body: "Sign up with an email, or with Google in one tap.", alt: "Shakshat app: create admin account form" },
+  { img: "organisation", title: "Name your organisation", body: "Type one name. Your office, door and device are prepared for you.", alt: "Shakshat app: organisation name screen" },
+  { img: "offices", title: "See your offices and doors", body: "Everything in one tree, from the organisation down to each tablet.", alt: "Shakshat app: organisation, office, door and device tree" },
+  { img: "details", title: "Add a person", body: "Three details are all it takes: an email and a name.", alt: "Shakshat app: enrol user details form" },
+  { img: "face", title: "Capture their face", body: "On-screen prompts guide them through five quick positions.", alt: "Shakshat app: guided face capture" },
+  { img: "done", title: "They're enrolled", body: "Saved and synced. Their face now works at the door.", alt: "Shakshat app: registration successful" },
+  { img: "dashboard", title: "Watch who's in", body: "Live totals for the day, with each person's first in and last out.", alt: "Shakshat app: dashboard with live attendance" },
 ] as const;
 
 export const compareRows: [string, string, string][] = [

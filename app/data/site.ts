@@ -1,8 +1,8 @@
 export const site = {
-  name: 'Lock&Key',
-  title: 'Lock&Key: Face recognition door access and attendance for offices',
+  name: 'Shakshat',
+  title: 'Shakshat: Face recognition door access and attendance for offices',
   description:
-    'Lock&Key turns an Android tablet at your office door into face-recognition check-in, automatic door unlock and live attendance. Proxy-proof and set up in minutes.',
+    'Shakshat turns an Android tablet at your office door into face-recognition check-in, automatic door unlock and live attendance. Proxy-proof and set up in minutes.',
   keywords: [
     'face recognition attendance',
     'door access control',

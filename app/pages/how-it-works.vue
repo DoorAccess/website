@@ -4,7 +4,7 @@ import { hardware, howSteps } from '~/data/pages'
 usePageSeo({
   title: 'How it works: face check-in in four steps',
   description:
-    'See how Lock&Key works: map your offices, put a tablet at the door, enrol each face once, and watch live attendance and automatic door unlock run on their own.',
+    'See how Shakshat works: map your offices, put a tablet at the door, enrol each face once, and watch live attendance and automatic door unlock run on their own.',
   crumbs: [{ name: 'How it works', path: '/how-it-works' }],
 })
 </script>

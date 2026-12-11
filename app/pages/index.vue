@@ -23,7 +23,7 @@ useSchemaOrg([
 const explore: { href: string; icon: IconName; tone: string; t: string; d: string }[] = [
   { href: '/how-it-works', icon: 'scan', tone: 'pista', t: 'How it works', d: 'Four steps from a blank account to a door that runs itself.' },
   { href: '/features', icon: 'sliders', tone: 'powder', t: 'Features', d: 'Attendance, door access, live dashboard and multi-branch admin.' },
-  { href: '/solutions', icon: 'building', tone: 'lemon', t: 'Solutions', d: 'How offices, co-working, clinics and shops use Lock&Key.' },
+  { href: '/solutions', icon: 'building', tone: 'lemon', t: 'Solutions', d: 'How eight kinds of workplaces use Shakshat.' },
   { href: '/compare', icon: 'shield', tone: 'blush', t: 'Why switch', d: 'What registers and keys really cost you, side by side.' },
 ]
 </script>
@@ -32,10 +32,14 @@ const explore: { href: string; icon: IconName; tone: string; t: string; d: strin
   <div>
     <ScrollStory />
 
+    <UseCases />
+
+    <AppTour />
+
     <section class="block block-white" aria-labelledby="explore-h">
       <div class="wrap">
         <p class="eyebrow">Explore</p>
-        <h2 id="explore-h" class="h2">Everything about <b>Lock&amp;Key.</b></h2>
+        <h2 id="explore-h" class="h2">Everything about <b>Shakshat.</b></h2>
         <div class="explore">
           <NuxtLink v-for="e in explore" :key="e.href" :to="e.href" class="ex-card">
             <span class="ic" :class="`tone-${e.tone}`"><UiIcon :name="e.icon" /></span>
@@ -46,8 +50,6 @@ const explore: { href: string; icon: IconName; tone: string; t: string; d: strin
         </div>
       </div>
     </section>
-
-    <UseCases />
 
     <section id="compare" class="block" aria-labelledby="compare-h">
       <div class="wrap">

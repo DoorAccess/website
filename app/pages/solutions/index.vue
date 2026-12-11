@@ -2,8 +2,8 @@
 import { solutions } from '~/data/pages'
 
 usePageSeo({
-  title: 'Solutions for offices, co-working, clinics and retail',
-  description: 'Face check-in and door access for offices, co-working spaces, clinics and retail chains. See how each kind of team uses Lock&Key.',
+  title: 'Face attendance and door access solutions by industry',
+  description: 'Face check-in and door access for offices, co-working, clinics, retail, factories, schools, hotels and gyms. See how each kind of team uses Shakshat.',
   crumbs: [{ name: 'Solutions', path: '/solutions' }],
 })
 </script>
@@ -14,7 +14,7 @@ usePageSeo({
       :crumbs="[{ name: 'Solutions' }]"
       eyebrow="Solutions"
       :title="['Any place where people', 'walk through a door to work.']"
-      lead="Different businesses, same morning mess. Here is how Lock&amp;Key fits the way each of them works."
+      lead="Different businesses, same morning mess. Here is how Shakshat fits the way each of them works."
     />
     <section class="block block-white" aria-label="Solutions by industry">
       <div class="wrap sol-grid">

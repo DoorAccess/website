@@ -3,7 +3,7 @@ import { site } from '~/data/site'
 
 usePageSeo({
   title: 'Book a demo',
-  description: "Book a Lock&Key demo. Tell us about your offices and doors and we'll help you set up face check-in and live attendance in under ten minutes.",
+  description: "Book a Shakshat demo. Tell us about your offices and doors and we'll help you set up face check-in and live attendance in under ten minutes.",
   crumbs: [{ name: 'Book a demo', path: '/contact' }],
 })
 
@@ -21,7 +21,7 @@ const next = [
         <PageCrumbs :items="[{ name: 'Book a demo' }]" />
         <p class="eyebrow">Contact</p>
         <h1 class="page-h">Let's give your door <b>a little brain.</b></h1>
-        <p class="page-lead">Tell us a little about your offices. We'll show you Lock&amp;Key and help you plan your doors.</p>
+        <p class="page-lead">Tell us a little about your offices. We'll show you Shakshat and help you plan your doors.</p>
         <ol class="next-steps">
           <li v-for="(n, i) in next" :key="n.t">
             <span>{{ i + 1 }}</span>

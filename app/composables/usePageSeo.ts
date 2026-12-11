@@ -19,7 +19,7 @@ export function useSocial(title: string, description: string) {
     ogTitle: title,
     ogDescription: description,
     ogImage: image,
-    ogImageAlt: "Lock&Key: your office door now knows who's in",
+    ogImageAlt: "Shakshat: your office door now knows who's in",
     ogImageWidth: 1200,
     ogImageHeight: 630,
     twitterTitle: title,
