@@ -86,8 +86,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .intro-p { font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 500px; }
 .ctas { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
 
-.num { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; color: var(--ink-2); letter-spacing: 0.04em; }
-.num i { width: 36px; height: 1px; background: var(--ink-3); }
+.num { display: flex; align-items: center; gap: 0; font-size: 13px; font-weight: 700; color: var(--ink-2); letter-spacing: 0.04em; }
 .step-h { font-weight: 300; font-size: clamp(30px, 3.4vw, 46px); letter-spacing: -0.035em; line-height: 1.08; margin: 18px 0; }
 .step p { font-size: 17.5px; line-height: 1.65; color: var(--ink-2); max-width: 500px; }
 .step ul { list-style: none; margin-top: 26px; max-width: 480px; }

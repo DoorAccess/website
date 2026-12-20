@@ -40,7 +40,7 @@ onBeforeUnmount(() => observer?.disconnect())
               </div>
             </template>
             <template v-else>
-              <div class="num">0{{ i }} <i /> {{ s.label }}</div>
+              <div class="num">0{{ i }} · {{ s.label }}</div>
               <h2 class="step-h">{{ s.title }} <b>{{ s.bold }}</b></h2>
               <p>{{ s.body }}</p>
               <ul v-if="s.points">
