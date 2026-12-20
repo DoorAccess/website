@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import legal from "~/data/legal.json"
+import { legal } from "~/data/legal"
 const { t, local, lang } = useLanguage()
 </script>
 
