@@ -26,7 +26,7 @@ const en: Record<LegalSlug, LegalDoc> = {
         items: [
           'Admin accounts: name, email address, password or Google sign-in, and your organisation, office and door names.',
           'Employee details: name, email address and the workplace they belong to.',
-          'Face data: a face template made from the face scan, described below.',
+          'Face data: an encrypted face template made from the face scan, described below. We never save face photos.',
           'Attendance: check-in and check-out times, dates, and the door or device used.',
           'Location: the workplace boundary an admin saves and, if the admin turns on the boundary check, the device location when attendance is recorded.',
           'Device and technical data: device identifiers, app version and error logs.',
@@ -35,7 +35,7 @@ const en: Record<LegalSlug, LegalDoc> = {
       },
       {
         heading: 'Face data',
-        body: 'When an employee is enrolled, the camera checks for a live face and turns facial features into a biometric template, a set of numbers. Templates are stored on the workplace\'s devices for matching. A primary template, the employee\'s details and attendance records sync to our server so other authorised devices of the same workplace can recognise them. We use face data only to record attendance for that workplace. We never sell it, never use it for advertising and never use it to train AI models. The workplace must get each employee\'s consent before enrolling their face and offer another way to record attendance to anyone who does not consent.',
+        body: 'When an employee is enrolled, the camera checks for a live face and turns facial features into a biometric template, a set of numbers. We never save the photo or any image of the face: the camera picture is used only to make the template and is then discarded. Only the template is kept, and it is always stored encrypted. Templates are stored on the workplace\'s devices for matching. A primary template, the employee\'s details and attendance records sync to our server so other authorised devices of the same workplace can recognise them. We use face data only to record attendance for that workplace. We never sell it, never use it for advertising and never use it to train AI models. The workplace must get each employee\'s consent before enrolling their face and offer another way to record attendance to anyone who does not consent.',
       },
       {
         heading: 'How we use data',
@@ -66,7 +66,7 @@ const en: Record<LegalSlug, LegalDoc> = {
       },
       {
         heading: 'Where data is stored and how it is protected',
-        body: 'Our servers and backups are in {serverRegion}. Data is encrypted in transit, and access is limited to authorised people. Admins should protect their devices and any reports they download, which are outside our control once saved.',
+        body: 'Our servers and backups are in {serverRegion}. Data is encrypted in transit, face templates are also encrypted wherever they are stored, and access is limited to authorised people. Admins should protect their devices and any reports they download, which are outside our control once saved.',
       },
       {
         heading: 'How long we keep data',
@@ -229,7 +229,7 @@ const gu: Record<LegalSlug, LegalDoc> = {
         items: [
           'એડમિન ખાતું: નામ, ઈમેલ, પાસવર્ડ અથવા Google લૉગ ઇન, અને તમારી સંસ્થા, ઑફિસ અને દરવાજાનાં નામ.',
           'કર્મચારીની વિગતો: નામ, ઈમેલ અને તેઓ કયા કાર્યસ્થળના છે.',
-          'ચહેરાનો ડેટા: ફેસ સ્કેનમાંથી બનેલો ચહેરાનો નમૂનો, જેની વિગત નીચે છે.',
+          'ચહેરાનો ડેટા: ફેસ સ્કેનમાંથી બનેલો એન્ક્રિપ્ટેડ ચહેરાનો નમૂનો, જેની વિગત નીચે છે. અમે ચહેરાના ફોટો ક્યારેય સાચવતા નથી.',
           'હાજરી: પ્રવેશ અને બહાર જવાનો સમય, તારીખ, અને વપરાયેલ દરવાજો કે ડિવાઇસ.',
           'લોકેશન: એડમિને સાચવેલી કાર્યસ્થળની હદ, અને જો એડમિન હદની તપાસ ચાલુ કરે તો હાજરી નોંધતી વખતે ડિવાઇસનું લોકેશન.',
           'ડિવાઇસ અને ટેક્નિકલ ડેટા: ડિવાઇસ ઓળખ, એપનું વર્ઝન અને ભૂલના લૉગ.',
@@ -238,7 +238,7 @@ const gu: Record<LegalSlug, LegalDoc> = {
       },
       {
         heading: 'ચહેરાનો ડેટા',
-        body: 'કર્મચારીની નોંધણી વખતે કૅમેરા જીવંત ચહેરો તપાસે છે અને ચહેરાનાં લક્ષણોને બાયોમેટ્રિક નમૂનામાં, એટલે કે આંકડાઓના સમૂહમાં, ફેરવે છે. મેળ કરવા માટે નમૂના કાર્યસ્થળનાં ડિવાઇસ પર સચવાય છે. મુખ્ય નમૂનો, કર્મચારીની વિગતો અને હાજરી અમારા સર્વર પર સિંક થાય છે, જેથી તે જ કાર્યસ્થળનાં બીજાં અધિકૃત ડિવાઇસ તેમને ઓળખી શકે. અમે ચહેરાનો ડેટા માત્ર તે કાર્યસ્થળની હાજરી નોંધવા વાપરીએ છીએ. અમે તેને ક્યારેય વેચતા નથી, જાહેરાત માટે વાપરતા નથી કે AI મૉડલ તાલીમ માટે વાપરતા નથી. કોઈનો ચહેરો નોંધતાં પહેલાં કાર્યસ્થળે તેમની સંમતિ લેવી જોઈએ, અને સંમતિ ન આપનારને હાજરી નોંધવાનો બીજો રસ્તો આપવો જોઈએ.',
+        body: 'કર્મચારીની નોંધણી વખતે કૅમેરા જીવંત ચહેરો તપાસે છે અને ચહેરાનાં લક્ષણોને બાયોમેટ્રિક નમૂનામાં, એટલે કે આંકડાઓના સમૂહમાં, ફેરવે છે. અમે ચહેરાનો ફોટો કે કોઈ છબી ક્યારેય સાચવતા નથી: કૅમેરાની છબી માત્ર નમૂનો બનાવવા વપરાય છે અને પછી કાઢી નખાય છે. માત્ર નમૂનો જ રાખવામાં આવે છે, અને તે હંમેશાં એન્ક્રિપ્ટેડ રૂપે સચવાય છે. મેળ કરવા માટે નમૂના કાર્યસ્થળનાં ડિવાઇસ પર સચવાય છે. મુખ્ય નમૂનો, કર્મચારીની વિગતો અને હાજરી અમારા સર્વર પર સિંક થાય છે, જેથી તે જ કાર્યસ્થળનાં બીજાં અધિકૃત ડિવાઇસ તેમને ઓળખી શકે. અમે ચહેરાનો ડેટા માત્ર તે કાર્યસ્થળની હાજરી નોંધવા વાપરીએ છીએ. અમે તેને ક્યારેય વેચતા નથી, જાહેરાત માટે વાપરતા નથી કે AI મૉડલ તાલીમ માટે વાપરતા નથી. કોઈનો ચહેરો નોંધતાં પહેલાં કાર્યસ્થળે તેમની સંમતિ લેવી જોઈએ, અને સંમતિ ન આપનારને હાજરી નોંધવાનો બીજો રસ્તો આપવો જોઈએ.',
       },
       {
         heading: 'અમે ડેટા શા માટે વાપરીએ છીએ',
@@ -269,7 +269,7 @@ const gu: Record<LegalSlug, LegalDoc> = {
       },
       {
         heading: 'ડેટા ક્યાં રહે છે અને કેવી રીતે સુરક્ષિત છે',
-        body: 'અમારા સર્વર અને બૅકઅપ {serverRegion}માં છે. મોકલતી વખતે ડેટા એન્ક્રિપ્ટેડ રહે છે અને માત્ર અધિકૃત લોકો જ તે જોઈ શકે છે. એડમિને પોતાનાં ડિવાઇસ અને ડાઉનલોડ કરેલા રિપોર્ટ સુરક્ષિત રાખવા જોઈએ; સાચવ્યા પછી તે અમારા નિયંત્રણમાં નથી.',
+        body: 'અમારા સર્વર અને બૅકઅપ {serverRegion}માં છે. મોકલતી વખતે ડેટા એન્ક્રિપ્ટેડ રહે છે, ચહેરાના નમૂના જ્યાં પણ સચવાય ત્યાં એન્ક્રિપ્ટેડ રહે છે, અને માત્ર અધિકૃત લોકો જ તે જોઈ શકે છે. એડમિને પોતાનાં ડિવાઇસ અને ડાઉનલોડ કરેલા રિપોર્ટ સુરક્ષિત રાખવા જોઈએ; સાચવ્યા પછી તે અમારા નિયંત્રણમાં નથી.',
       },
       {
         heading: 'અમે ડેટા કેટલો સમય રાખીએ છીએ',
