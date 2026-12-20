@@ -1,70 +1,61 @@
 <script setup lang="ts">
-import { steps } from '~/data/content'
+import { story } from '~/data/content'
 
+const { t } = useLanguage()
+const steps = story(t)
 const active = ref(0)
-const stepsEl = ref<HTMLElement | null>(null)
-let io: IntersectionObserver | undefined
-
+const stepsEl = ref<HTMLElement>()
+const confirmed = ref(false)
+const caption = (id: string, label: string) => {
+  if (id === 'dashboard') return t('એડમિન ડેશબોર્ડ પર 50માંથી 42 કર્મચારીઓ હાજર છે', 'Admin dashboard with 42 of 50 employees present')
+  if (id === 'device' && confirmed.value) return t('સફળ પ્રવેશની લીલી સ્ક્રીન', 'Green check-in confirmation')
+  return label
+}
+const screen = (id: string) => id === 'device' && confirmed.value ? 'success' : id
+let observer: IntersectionObserver | undefined
 onMounted(() => {
-  io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) if (e.isIntersecting) active.value = Number((e.target as HTMLElement).dataset.index)
-    },
-    { rootMargin: '-45% 0px -45% 0px' },
-  )
-  stepsEl.value?.querySelectorAll('.step').forEach((s) => io!.observe(s))
+  observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) active.value = Number((entry.target as HTMLElement).dataset.index)
+    }
+  }, { rootMargin: '-45% 0px -45% 0px' })
+  stepsEl.value?.querySelectorAll('.step').forEach(el => observer?.observe(el))
 })
-onBeforeUnmount(() => io?.disconnect())
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <section id="how" class="story" aria-label="How Shakshat works">
+  <section class="story">
     <div class="wrap story-grid">
       <div ref="stepsEl" class="steps">
-        <article
-          v-for="(s, i) in steps"
-          :id="s.id"
-          :key="s.id"
-          :data-index="i"
-          class="step"
-          :class="{ 'step-intro': i === 0, active: i === active, problem: s.tone === 'problem' }"
-        >
+        <article v-for="(s, i) in steps" :id="i === 1 ? 'how' : s.screen + '-' + i" :key="i" :data-index="i" class="step" :class="{ 'step-intro': !i, active: active === i }">
           <div class="step-text">
             <template v-if="i === 0">
-              <span class="pill-tag"><i />Face check-in · door access · attendance</span>
-              <h1 class="intro-h">{{ s.title[0] }}<br><b>{{ s.title[1] }}</b></h1>
+              <span class="pill-tag"><i />{{ s.label }}</span>
+              <h1 class="intro-h">{{ s.title }}<br>{{ s.second }}<br><b>{{ s.bold }}</b></h1>
               <p class="intro-p">{{ s.body }}</p>
               <div class="ctas">
-                <NuxtLink class="btn btn-dark" to="/contact">Book a demo <UiIcon name="arrow" /></NuxtLink>
-                <a class="btn btn-line" href="#problem">See how it works</a>
+                <DownloadLink class="btn-dark" />
+                <a class="btn btn-line" href="#how">{{ t('કેવી રીતે કામ કરે છે?', 'How it works') }}</a>
               </div>
-              <dl class="proof">
-                <div><dt>10 min</dt><dd>to set up an office</dd></div>
-                <div><dt>1 tablet</dt><dd>per door, nothing else</dd></div>
-                <div><dt>Live</dt><dd>who's in, right now</dd></div>
-              </dl>
             </template>
             <template v-else>
-              <div class="num">{{ String(i).padStart(2, '0') }} <i /> {{ s.label }}</div>
-              <h2 class="step-h">{{ s.title[0] }} <b>{{ s.title[1] }}</b></h2>
+              <div class="num">0{{ i }} <i /> {{ s.label }}</div>
+              <h2 class="step-h">{{ s.title }} <b>{{ s.bold }}</b></h2>
               <p>{{ s.body }}</p>
               <ul v-if="s.points">
-                <li v-for="p in s.points" :key="p"><UiIcon :name="s.tone === 'problem' ? 'x' : 'check'" :size="18" />{{ p }}</li>
+                <li v-for="point in s.points" :key="point"><UiIcon name="check" :size="18" />{{ point }}</li>
               </ul>
-              <blockquote v-if="s.quote" class="quote">{{ s.quote }}</blockquote>
+              <button v-if="s.screen === 'device'" class="text-link" :aria-pressed="confirmed" @click="confirmed = !confirmed">
+                {{ confirmed ? t('સ્કેન સ્ક્રીન જુઓ', 'Show the scanner') : t('સફળ સ્કેન જુઓ', 'Show a successful scan') }} <UiIcon name="arrow" />
+              </button>
             </template>
           </div>
-          <div class="inline-phone" aria-hidden="true">
-            <PhoneDevice :screen="i" :active="i === active" :glow="s.glow" />
-          </div>
+          <div class="inline-phone"><PhoneDevice :screen="screen(s.screen)" :alt="caption(s.screen, s.label)" :eager="!i" /></div>
         </article>
       </div>
-
-      <div class="stick" aria-hidden="true">
-        <PhoneDevice :screen="active" :total="steps.length" interactive :glow="steps[active]?.glow" />
-        <div class="dots">
-          <i v-for="(s, i) in steps" :key="s.id" :class="{ on: i === active }" />
-        </div>
+      <div class="stick">
+        <PhoneDevice :screen="screen(steps[active]!.screen)" :alt="caption(steps[active]!.screen, steps[active]!.label)" eager />
       </div>
     </div>
   </section>

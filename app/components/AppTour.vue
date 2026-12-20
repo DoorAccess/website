@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { appShots } from '~/data/content'
+import { tour } from '~/data/content'
+
+const { t } = useLanguage()
+const appShots = tour(t)
 
 const track = ref<HTMLElement | null>(null)
 const atStart = ref(true)
@@ -29,21 +32,21 @@ onBeforeUnmount(() => window.removeEventListener('resize', update))
   <section id="app" class="block tour" aria-labelledby="app-h">
     <div class="wrap tour-head">
       <div>
-        <p class="eyebrow">The app</p>
-        <h2 id="app-h" class="h2">From sign-up to first check-in, <b>it's this easy.</b></h2>
-        <p class="sec-lead">Real screens from the Shakshat Android app. Scroll sideways to walk through it.</p>
+        <p class="eyebrow">{{ t('એપની ઝલક', 'App tour') }}</p>
+        <h2 id="app-h" class="h2">{{ t('ખાતું બનાવવાથી લઈને', 'From sign-up to') }} <b>{{ t('પહેલી હાજરી સુધી.', 'first check-in.') }}</b></h2>
+        <p class="sec-lead">{{ t('આગળનાં પગલાં જોવા બાજુમાં સરકાવો.', 'Scroll sideways to see each step.') }}</p>
       </div>
       <div class="tour-nav">
-        <button type="button" class="back" aria-label="Previous screens" :disabled="atStart" @click="move(-1)"><UiIcon name="arrow" /></button>
-        <button type="button" aria-label="Next screens" :disabled="atEnd" @click="move(1)"><UiIcon name="arrow" /></button>
+        <button type="button" class="back" :aria-label="t('પાછલી સ્ક્રીન', 'Previous screens')" :disabled="atStart" @click="move(-1)"><UiIcon name="arrow" /></button>
+        <button type="button" :aria-label="t('આગળની સ્ક્રીન', 'Next screens')" :disabled="atEnd" @click="move(1)"><UiIcon name="arrow" /></button>
       </div>
     </div>
-    <ol ref="track" class="tour-track" tabindex="0" aria-label="App screens, in order" @scroll.passive="update">
-      <li v-for="(s, i) in appShots" :key="s.img">
-        <div class="shot"><img :src="`/app/${s.img}.webp`" :alt="s.alt" width="540" height="1200" loading="lazy" decoding="async"></div>
-        <p class="n">Step {{ i + 1 }}</p>
-        <h3>{{ s.title }}</h3>
-        <p>{{ s.body }}</p>
+    <ol ref="track" class="tour-track" tabindex="0" :aria-label="t('એપની સ્ક્રીન', 'App screens, in order')" @scroll.passive="update">
+      <li v-for="([screen, title, body], i) in appShots" :key="screen">
+        <PhoneDevice :screen="screen" :alt="title" />
+        <p class="n">{{ t('પગલું', 'Step') }} {{ i + 1 }}</p>
+        <h3>{{ title }}</h3>
+        <p>{{ body }}</p>
       </li>
     </ol>
   </section>

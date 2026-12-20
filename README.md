@@ -1,45 +1,32 @@
-# Shakshat website (Nuxt)
+# Shakshat website
 
-Nuxt 4 version of the Shakshat marketing site. Same pages, text and design as the Next.js site.
+Nuxt 4 marketing site for Android attendance in Gujarat. Use Node 22 and npm.
 
-## Run it
+## Development
 
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build
-npm run preview    # serve the production build
-npm run lint
-npm run typecheck
-```
+    npm ci
+    npm run dev
+    npm run lint
+    npm run typecheck
+    npm run build
+    npm run preview
 
-## Before deploying
+## Release configuration
 
-1. Set `NUXT_PUBLIC_SITE_URL` to the live domain, both at build time and at run time. Canonical links, the sitemap, robots.txt, social cards and structured data use it.
-2. Change the contact email in `app/data/site.ts`.
+Use the Node or Vercel Nuxt preset. The localized pages are prerendered. The root and old unprefixed URLs use a server redirect, so keep the Nuxt server enabled. Set the following public variables before building. Rebuild after changing them.
 
-## Modules
+- `NUXT_PUBLIC_SITE_URL` is the live HTTPS origin for canonical links, social cards, structured data and sitemap. Falls back to the Vercel production domain if provided.
+- `NUXT_PUBLIC_DOWNLOAD_URL` is the official Android download URL. Until set, the buttons open the localized availability page with setup steps.
+- `NUXT_PUBLIC_CONTACT_EMAIL` is the support inbox. Until set, the contact page shows a notice and help links. When configured, the form opens a draft in the visitor's email app.
 
-| Module | Job | Next.js equivalent |
-|---|---|---|
-| `@nuxt/fonts` | Self-hosted Manrope | `next/font` |
-| `@nuxt/icon` | Icons from `app/assets/icons` (`lk:name`) | hand-written Icon component |
-| `@nuxtjs/sitemap` | `/sitemap.xml` | `sitemap.ts` |
-| `@nuxtjs/robots` | `/robots.txt` and robots meta tag | `robots.ts` |
-| `nuxt-schema-org` | JSON-LD structured data | hand-written JSON-LD |
-| `nuxt-site-config` | One site URL and name for the SEO modules | `metadataBase` |
-| `@nuxt/eslint` | Linting | `eslint-config-next` |
+## Content
 
-## Where things live
+- The root defaults to /gu. Choosing English or Gujarati stores a first-party preference for one year. Explicit /gu and /en URLs take precedence.
+- app/pages/[lang] contains both language versions of each page. app/data/content.ts holds the attendance story, guided setup and FAQ. app/data/pages.ts holds industry examples.
+- public/tour contains Compose previews rendered with sample data and an illustrative camera subject. The monthly export illustration lives in PhoneDevice.vue. Local Manrope and Noto Sans Gujarati font files and licenses are in public/fonts.
+- The desktop phone stays upright while its content follows the text. On small screens each section has its own inline preview.
+- Before release, verify both language URLs, the remembered redirect at /, /sitemap.xml, download and contact configuration, and the terms of the lifetime attendance offer for early users.
 
-| Path | What it is |
-|---|---|
-| `app/data/` | All copy: site details, home story, FAQ, features, solutions |
-| `app/pages/` | One file per page |
-| `app/components/ScrollStory.vue` | Home scroll story with the sticky phone |
-| `app/components/PhoneDevice.vue` | The 3D phone |
-| `app/components/screens/` | The six app screens inside the phone |
-| `app/composables/usePageSeo.ts` | Title, description, social and breadcrumb tags per page |
-| `app/assets/css/main.css` | All styles |
+### Legal drafts
 
-`nuxt` and `nuxt-schema-org` are pinned: newer releases need Node 22.22 or later.
+Review `app/data/legal.json` in both languages before publishing. Confirm the operator, data handling, deletion scope and timelines including backups. Set NUXT_PUBLIC_CONTACT_EMAIL to a monitored address before building. The Delete Account link opens an email draft for manual review and sending. Verify delivery and the support process separately. Update the Android legal resources from the same copy.

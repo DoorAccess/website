@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import type { Faq } from '~/data/content'
+import { questions } from '~/data/content'
 
-defineProps<{ items: Faq[] }>()
+defineProps<{ limit?: number }>()
+const { t } = useLanguage()
+const items = questions(t)
 </script>
 
 <template>
   <div class="faq">
-    <details v-for="(f, i) in items" :key="f.q" :open="i === 0">
-      <summary>{{ f.q }}</summary>
-      <p>{{ f.a }}</p>
+    <details v-for="([question, answer], i) in items.slice(0, limit)" :key="question" :open="i === 0">
+      <summary>{{ question }}</summary>
+      <p>{{ answer }}</p>
     </details>
   </div>
 </template>

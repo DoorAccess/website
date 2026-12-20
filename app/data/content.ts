@@ -1,149 +1,76 @@
-export type Step = {
-  id: string;
-  label: string;
-  title: [string, string];
-  body: string;
-  points?: string[];
-  quote?: string;
-  tone?: "problem";
-  glow: string;
-};
+type Translate = (gu: string, en: string) => string
 
-export const steps: Step[] = [
-  {
-    id: "home",
-    label: "Shakshat",
-    title: ["Your office door", "now knows who's in."],
-    body: "Shakshat turns a tablet at your door into face check-in, automatic unlock and a live headcount. No registers, no keys, no \"mark me present\" messages.",
-    glow: "#F3E6DF",
-  },
-  {
-    id: "problem",
-    label: "The problem",
-    title: ["Every morning starts with", "the same mess."],
-    body: "Attendance lives in a paper register, doors run on keys anyone can copy, and the staff WhatsApp group is full of excuses. Nobody really knows who is inside.",
-    points: [
-      "Proxy attendance: \"mark me present, 10 min away\"",
-      "Lost keys and shared door codes",
-      "Registers nobody checks until month-end",
-    ],
-    tone: "problem",
-    glow: "#F6E1DB",
-  },
-  {
-    id: "setup",
-    label: "Set up",
-    title: ["Map your offices", "in minutes."],
-    body: "Add your organisation, its offices and every door. Then put an Android tablet at the door and log it in as that door's device. No technician visit, no wiring.",
-    points: [
-      "Organisation, office, door and device in one tree",
-      "Run many branches from one account",
-      "Reset a door device's password in one tap",
-    ],
-    glow: "#E2ECF2",
-  },
-  {
-    id: "team",
-    label: "Your team",
-    title: ["Enrol a face once.", "That's their key."],
-    body: "Add a person with their name and employee code, then capture their face on the tablet. From then on, their face is the only key they need. Nothing to lose, nothing to share.",
-    points: ["One face, one person: nobody checks in for a friend", "Enrol in under a minute, right at the door"],
-    glow: "#F7EED3",
-  },
-  {
-    id: "check-in",
-    label: "Check in",
-    title: ["Look at the door.", "It opens."],
-    body: "The tablet recognises the face, checks it is a real person and records the time. With an electric lock connected, the door unlocks on its own and relocks a few seconds later.",
-    points: ["Face match and liveness check on every entry", "First in and last out recorded automatically"],
-    glow: "#E3EEDA",
-  },
-  {
-    id: "live",
-    label: "See it live",
-    title: ["One number tells you", "everything."],
-    body: "Open the app and see who's in, who stepped out and who hasn't arrived yet. Live, for every office. Calm control, without chasing anyone.",
-    points: ["Live in, out and not-yet for every branch", "Every entry logged with time and door"],
-    glow: "#EDE7DE",
-  },
-];
+export function story(t: Translate) {
+  return [
+    {
+      screen: 'dashboard',
+      label: t('અત્યારે જોડાઓ, આજીવન મફત વાપરો', 'Free forever for early users'),
+      title: t('હજુ પણ રજિસ્ટરમાં', 'Still taking attendance'),
+      second: t('હાજરી લખો છો?', 'on paper?'),
+      bold: t('હવે હાજરી મોબાઇલમાં રાખો.', 'Use your phone.'),
+      body: t('ફેસ સ્કેનથી હાજરી નોંધો, આજે કોણ હાજર છે તે જુઓ અને મહિનાના અંતે પગારની ગણતરી માટે રિપોર્ટ મેળવો.', 'Record attendance with a face scan, see who’s in today and download a report for payday.'),
+    },
+    {
+      screen: 'employees',
+      label: t('કર્મચારીઓ', 'Employee list'),
+      title: t('બધા કર્મચારીઓનાં નામ', 'All your employees,'),
+      bold: t('એક જ યાદીમાં.', 'in one list.'),
+      body: t('નવા કર્મચારી જોડાય ત્યારે તેમની વિગતો ઉમેરો. પછી નામ કે ઈમેલથી તેમને શોધો અને જરૂર પડે ત્યારે વિગતો સુધારો.', 'Add an employee when they join your factory. Search by name or email whenever you need to update their details.'),
+      points: [t('દરરોજ નામ લખવાની જરૂર નથી', 'Enter each name once'), t('નવા કર્મચારીને ઉમેરવા + દબાવો', 'Tap + to add a new employee')],
+    },
+    {
+      screen: 'scan',
+      label: t('ફેસ સ્કેન', 'Face registration'),
+      title: t('એક વાર ચહેરો', 'Register each face'),
+      bold: t('નોંધાવો.', 'once.'),
+      body: t('કર્મચારીને સમજાવો કે ફેસ સ્કેનનો ઉપયોગ કેવી રીતે થશે. તેમની સંમતિ લઈને સ્ક્રીન પરની સૂચના પ્રમાણે પાંચ દિશામાં ચહેરો સ્કેન કરો.', 'Explain how face check-in works and ask the employee for consent. Follow the prompts to capture five views of the same face.'),
+      points: [t('પૂરતા પ્રકાશમાં સીધા કેમેરા સામે જુઓ', 'Start facing the camera in even light'), t('પછી ડાબે, જમણે, ઉપર અને નીચે જુઓ', 'Then look left, right, up and down')],
+    },
+    {
+      screen: 'device',
+      label: t('રોજની હાજરી', 'Daily attendance'),
+      title: t('આવતી ને જતી વખતે', 'Arriving or leaving?'),
+      bold: t('કેમેરા સામે જુઓ.', 'Look at the camera.'),
+      body: t('પ્રવેશદ્વાર પર રાખેલા ફોન સામે એક સમયે એક વ્યક્તિ ઊભી રહે. લીલી સ્ક્રીન પર પોતાનું નામ અને પ્રવેશ કે બહાર જવાની નોંધ ચકાસે.', 'At the entrance, employees stand in front of the phone one at a time. The green screen confirms their name and whether they checked in or out.'),
+    },
+    {
+      screen: 'dashboard',
+      label: t('આજની હાજરી', 'Today’s headcount'),
+      title: t('આજે કેટલા કર્મચારીઓ', 'How many employees'),
+      bold: t('હાજર છે?', 'are present today?'),
+      body: t('આ ઉદાહરણમાં 50માંથી 42 કર્મચારીઓ હાજર છે, 3 નીકળી ગયા છે અને 5ની હાજરી હજુ નોંધાઈ નથી. નામ પર દબાવીને વ્યક્તિની નોંધ જુઓ.', 'In this example, 42 of 50 employees are present, 3 have left and 5 haven’t checked in yet. Tap a name in the app to see individual records.'),
+      points: [t('તારીખ બદલીને જૂની હાજરી જુઓ', 'Select a date to review earlier attendance'), t('સિંક થયા પછીની માહિતી જુઓ', 'Check the latest synced records')],
+    },
+    {
+      screen: 'report',
+      label: t('માસિક રિપોર્ટ', 'Monthly report'),
+      title: t('પગાર માટેની હાજરી', 'Ready for payday?'),
+      bold: t('એક્સેલમાં મેળવો.', 'Export to Excel.'),
+      body: t('એડમિન તરીકે સમયગાળો પસંદ કરીને હાજરીનો રિપોર્ટ ડાઉનલોડ કરો. પગાર ગણતાં પહેલાં આવવા અને જવાના સમયની નોંધ ચકાસો.', 'Choose a period in the admin dashboard. Download the attendance report and check arrival and departure times before calculating wages.'),
+      points: [t('દૈનિક, સાપ્તાહિક કે માસિક રિપોર્ટ', 'Daily, weekly or monthly reports'), t('પગારની ગણતરી તમે અલગથી કરો', 'Calculate wages separately using your own rates')],
+    },
+  ]
+}
 
-export type Faq = { q: string; a: string; group: "Getting started" | "Face check-in" | "Doors and devices" | "Data and privacy" };
+export function tour(t: Translate) {
+  return [
+    ['signup', t('એડમિન ખાતું બનાવો', 'Create your admin account'), t('ભાષા પસંદ કરો, સાઇન અપ કરો અને એડમિન તરીકે લૉગ ઇન કરો.', 'Choose a language, sign up and sign in as an admin.')],
+    ['tree', t('ફેક્ટરીની વિગતો ઉમેરો', 'Set up your factory'), t('સંસ્થા, સ્થળ અને પ્રવેશદ્વાર ચકાસો. ડિવાઇસનું નામ અને પાસવર્ડ સુરક્ષિત રાખો.', 'Check the organisation, office and entrance. Save the device identifier and password securely.')],
+    ['details', t('કર્મચારી ઉમેરો', 'Add an employee'), t('કર્મચારીઓની યાદીમાં + દબાવી નામ અને ઈમેલ ભરો.', 'Tap + in Employees and enter a name and email.')],
+    ['scan', t('ચહેરો નોંધાવો', 'Enrol their face'), t('સંમતિ લીધા પછી પાંચેય દિશામાં સ્કેન પૂરું કરો.', 'With permission, complete all five guided poses.')],
+    ['login', t('ડિવાઇસ લૉગ ઇન કરો', 'Sign in at the entrance'), t('હાજરી માટેના ફોનમાં ડિવાઇસનું નામ અને તેનો અલગ પાસવર્ડ વાપરો.', 'Use the saved device identifier and device password on the attendance phone.')],
+    ['success', t('હાજરી ચકાસો', 'Confirm the first scan'), t('સ્કેન પછી નામ ચકાસો. સિંક થયા પછી એડમિન ખાતામાં નોંધ જુઓ.', 'Check the name after scanning. Once synced, review the record in the admin account.')],
+  ] as const
+}
 
-export const faqs: Faq[] = [
-  {
-    group: "Getting started",
-    q: "What hardware do I need?",
-    a: "An Android tablet or phone at each door, running Shakshat in device mode. If you want the door to unlock on its own, connect an electric lock through a relay. Attendance works even without a lock.",
-  },
-  {
-    group: "Face check-in",
-    q: "How does face check-in stop proxy attendance?",
-    a: "Each person is enrolled with their own face. At the door the tablet matches the face and checks it is a live person, not a photo. Nobody can check in for a friend.",
-  },
-  {
-    group: "Getting started",
-    q: "Can I manage more than one office?",
-    a: "Yes. Add as many offices, doors and devices as you need under one organisation and see every branch on one dashboard.",
-  },
-  {
-    group: "Data and privacy",
-    q: "How is face data stored?",
-    a: "Shakshat stores a face template, a set of numbers made from the face, linked only to your company's account. It is used to recognise people at your doors and for nothing else.",
-  },
-  {
-    group: "Doors and devices",
-    q: "What if a tablet is lost or someone leaves the company?",
-    a: "An admin can reset any door device's password instantly and remove a person from the team in one tap. Their face stops opening doors straight away.",
-  },
-  {
-    group: "Getting started",
-    q: "How long does setup take?",
-    a: "Most offices are running in under ten minutes: add the office and its doors, log a tablet in at each door, then enrol people. Enrolling a person takes under a minute.",
-  },
-  {
-    group: "Face check-in",
-    q: "Do employees need to install anything?",
-    a: "No. Employees only look at the tablet at the door. The Shakshat app is for the admins who set up offices and watch attendance.",
-  },
-  {
-    group: "Face check-in",
-    q: "Can a photo fool the tablet?",
-    a: "Every check-in includes a liveness check that confirms a real person is standing at the door, so a printed photo held up to the camera is not accepted.",
-  },
-  {
-    group: "Doors and devices",
-    q: "Do I need an electric lock?",
-    a: "No. Without a lock, Shakshat still records attendance at the door. Add an electric lock and relay when you want the door to open on a face match.",
-  },
-  {
-    group: "Doors and devices",
-    q: "Which door does each check-in belong to?",
-    a: "Every door has its own device, so each entry is logged with the exact door and the time it happened.",
-  },
-  {
-    group: "Data and privacy",
-    q: "Who can see attendance data?",
-    a: "Only the admins of your organisation. Each company's people, faces and attendance stay inside its own account.",
-  },
-];
-
-/* Real app screens, in /public/app. */
-export const appShots = [
-  { img: "account", title: "Create your account", body: "Sign up with an email, or with Google in one tap.", alt: "Shakshat app: create admin account form" },
-  { img: "organisation", title: "Name your organisation", body: "Type one name. Your office, door and device are prepared for you.", alt: "Shakshat app: organisation name screen" },
-  { img: "offices", title: "See your offices and doors", body: "Everything in one tree, from the organisation down to each tablet.", alt: "Shakshat app: organisation, office, door and device tree" },
-  { img: "details", title: "Add a person", body: "Three details are all it takes: an email and a name.", alt: "Shakshat app: enrol user details form" },
-  { img: "face", title: "Capture their face", body: "On-screen prompts guide them through five quick positions.", alt: "Shakshat app: guided face capture" },
-  { img: "done", title: "They're enrolled", body: "Saved and synced. Their face now works at the door.", alt: "Shakshat app: registration successful" },
-  { img: "dashboard", title: "Watch who's in", body: "Live totals for the day, with each person's first in and last out.", alt: "Shakshat app: dashboard with live attendance" },
-] as const;
-
-export const compareRows: [string, string, string][] = [
-  ["Recording attendance", "Paper register", "Automatic at the door"],
-  ["Opening the door", "Keys and shared codes", "Your face"],
-  ["Proxy attendance", "Easy to fake", "One face, one person"],
-  ["Someone loses a key", "Change the locks", "Nothing to lose"],
-  ["Live headcount", "Not available", "Always on"],
-  ["Multiple branches", "Separate registers", "One dashboard"],
-];
+export function questions(t: Translate) {
+  return [
+    [t('શું એપ હંમેશાં મફત રહેશે?', 'Will attendance stay free?'), t('શરૂઆતમાં જોડાતા વપરાશકર્તાઓ માટે હાજરીની સુવિધા આજીવન મફત રહેશે.', 'Attendance is free for life for early users who join during the introductory offer.')],
+    [t('શું એપ ગુજરાતીમાં વાપરી શકું?', 'Can I use the app in Gujarati?'), t('હા. પહેલી વાર એપ ખોલો ત્યારે ગુજરાતી અથવા અંગ્રેજી પસંદ કરો.', 'Yes. Choose Gujarati or English when you first open the app.')],
+    [t('શું એપ પગાર ગણે છે?', 'Does the app calculate wages?'), t('એડમિન હાજરીનો એક્સેલ રિપોર્ટ મેળવી શકે છે. પગાર, રજા અને ઓવરટાઇમની ગણતરી તમારા નિયમ પ્રમાણે અલગથી કરવી પડે છે.', 'Admins can export attendance to Excel. Apply your own wage, leave and overtime rules separately.')],
+    [t('ઇન્ટરનેટ બંધ હોય તો શું થાય?', 'What if the connection drops?'), t('પહેલેથી સિંક થયેલા કર્મચારીઓની હાજરી ફોનમાં સચવાય છે. ઇન્ટરનેટ પાછું આવે ત્યારે સિંક તપાસો. રિપોર્ટ કાઢતાં પહેલાં બાકી નોંધો મોકલાઈ ગઈ છે તેની ખાતરી કરો.', 'The phone can record attendance locally for employees already synced to it. Check the sync status once connected and confirm pending entries have uploaded before exporting.')],
+    [t('ડિવાઇસ લૉગ ઇન માટે કયો પાસવર્ડ વાપરવો?', 'Which password goes on the attendance phone?'), t('પ્રવેશદ્વાર માટે બનાવેલા ડિવાઇસનું નામ અને પાસવર્ડ વાપરો. એડમિનનો પાસવર્ડ ફક્ત સંચાલન માટે રાખો.', 'Enter the identifier and password assigned to that entrance device. Keep your admin password private.')],
+    [t('ફેસ સ્કેન ન થાય તો શું કરવું?', 'What if a scan fails?'), t('ચહેરા પર પૂરતો પ્રકાશ રાખો અને એક જ વ્યક્તિ કેમેરા સામે ઊભી રહે. ફરી પ્રયાસ કરો. સમસ્યા રહે તો એડમિનને કર્મચારીની નોંધ અને સિંક ચકાસવા કહો.', 'Face the camera in even light, one person at a time, and try again. If it still fails, ask the admin to check the employee record and sync status.')],
+    [t('રિપોર્ટ કેવી રીતે મેળવવો?', 'How do I get a report?'), t('એડમિનના હોમ પેજ પર નિકાસ દબાવો. દિવસ, અઠવાડિયું કે મહિનો પસંદ કરીને એક્સેલ ફાઇલ સાચવો.', 'On the admin home screen, tap Export, choose a day, week or month and save the Excel file.')],
+  ] as const
+}

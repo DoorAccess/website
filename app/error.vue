@@ -1,26 +1,15 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-const props = defineProps<{ error: NuxtError }>()
-const missing = computed(() => props.error.statusCode === 404)
-
-useSeoMeta({ title: () => (missing.value ? 'Page not found | Shakshat' : 'Something went wrong | Shakshat'), robots: 'noindex' })
+defineProps<{ error: NuxtError }>()
+const en = useRoute().path.startsWith('/en')
+useSeoMeta({ robots: 'noindex', title: en ? 'Page unavailable' : 'પાનું ઉપલબ્ધ નથી' })
 </script>
 
 <template>
-  <NuxtLayout>
-    <section class="page-hero no-phone nf">
-      <div class="wrap">
-        <p class="eyebrow">{{ error.statusCode }}</p>
-        <h1 class="page-h">This door <b>doesn't open.</b></h1>
-        <p class="page-lead">
-          {{ missing ? "The page you were looking for isn't here. Try one of these instead." : 'Something went wrong on our side. Try one of these instead.' }}
-        </p>
-        <div class="ctas">
-          <NuxtLink class="btn btn-dark" to="/">Go home <UiIcon name="arrow" /></NuxtLink>
-          <NuxtLink class="btn btn-line" to="/how-it-works">How it works</NuxtLink>
-        </div>
-      </div>
-    </section>
-  </NuxtLayout>
+  <main class="wrap inner">
+    <p class="eyebrow">Shakshat · {{ error.statusCode }}</p>
+    <h1 class="h2">{{ en ? 'This page is unavailable.' : 'આ પાનું ઉપલબ્ધ નથી.' }}</h1>
+    <a class="text-link" :href="en ? '/en' : '/gu'">{{ en ? 'Return home' : 'હોમ પર પાછા જાઓ' }}</a>
+  </main>
 </template>

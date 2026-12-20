@@ -1,10 +1,14 @@
+<script setup lang="ts">
+const { t, local } = useLanguage()
+</script>
+
 <template>
-  <section class="cta" aria-labelledby="cta-h">
-    <h2 id="cta-h">Give your door<br><b>a little brain.</b></h2>
-    <p>Set up your first office in under 10 minutes. We'll help you get started.</p>
+  <section class="cta">
+    <h2>{{ t('આજે જ જોડાઓ.', 'Join early.') }}<br><b>{{ t('આજીવન મફત વાપરો.', 'Keep attendance free for life.') }}</b></h2>
+    <p>{{ t('તમારી ટીમની હાજરી ગુજરાતીમાં કે અંગ્રેજીમાં રાખો.', 'Manage attendance in Gujarati or English.') }}</p>
     <div class="ctas">
-      <NuxtLink class="btn btn-light" to="/contact">Book a demo <UiIcon name="arrow" /></NuxtLink>
-      <NuxtLink class="btn btn-ghost" to="/how-it-works">See how it works</NuxtLink>
+      <DownloadLink class="btn-light" />
+      <NuxtLink class="btn btn-ghost" :to="local('/how-it-works')">{{ t('શરૂઆત કેવી રીતે કરવી?', 'Setup guide') }}</NuxtLink>
     </div>
   </section>
 </template>

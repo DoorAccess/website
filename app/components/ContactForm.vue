@@ -1,63 +1,24 @@
 <script setup lang="ts">
-/* No backend yet: the form builds an email and opens the visitor's mail app. */
+const { t } = useLanguage()
 const props = defineProps<{ email: string }>()
-const sent = ref(false)
-const form = reactive({ name: '', company: '', email: '', phone: '', offices: '1', message: '' })
-
+const form = reactive({ name: '', company: '', email: '', phone: '', message: '' })
 function onSubmit() {
-  const body = [
-    `Name: ${form.name.trim()}`,
-    `Company: ${form.company.trim()}`,
-    `Email: ${form.email.trim()}`,
-    `Phone: ${form.phone.trim()}`,
-    `Offices: ${form.offices}`,
-    '',
-    form.message.trim(),
-  ].join('\n')
-  const subject = `Shakshat demo: ${form.company.trim() || form.name.trim()}`
-  window.location.href = `mailto:${props.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-  sent.value = true
+  const body = [form.name, form.company, form.email, form.phone, '', form.message].join('\n')
+  const subject = 'Shakshat — ' + form.company.trim()
+  window.location.href = 'mailto:' + props.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
 }
 </script>
 
 <template>
-  <form class="form" @submit.prevent="onSubmit">
+  <form class="form form-card below" @submit.prevent="onSubmit">
     <div class="form-row">
-      <label>
-        <span>Your name</span>
-        <input v-model="form.name" name="name" required autocomplete="name">
-      </label>
-      <label>
-        <span>Company</span>
-        <input v-model="form.company" name="company" required autocomplete="organization">
-      </label>
+      <label>{{ t('નામ', 'Name') }}<input v-model="form.name" required autocomplete="name"></label>
+      <label>{{ t('સંસ્થા', 'Business') }}<input v-model="form.company" required autocomplete="organization"></label>
+      <label>{{ t('ઈમેલ', 'Email') }}<input v-model="form.email" type="email" required autocomplete="email"></label>
+      <label>{{ t('ફોન (વૈકલ્પિક)', 'Phone (optional)') }}<input v-model="form.phone" type="tel" autocomplete="tel"></label>
     </div>
-    <div class="form-row">
-      <label>
-        <span>Work email</span>
-        <input v-model="form.email" name="email" type="email" required autocomplete="email">
-      </label>
-      <label>
-        <span>Phone <em>optional</em></span>
-        <input v-model="form.phone" name="phone" type="tel" autocomplete="tel">
-      </label>
-    </div>
-    <label>
-      <span>How many offices?</span>
-      <select v-model="form.offices" name="offices">
-        <option value="1">1</option>
-        <option value="2-5">2 to 5</option>
-        <option value="6-20">6 to 20</option>
-        <option value="20+">More than 20</option>
-      </select>
-    </label>
-    <label>
-      <span>Anything we should know? <em>optional</em></span>
-      <textarea v-model="form.message" name="message" rows="4" placeholder="Number of doors, team size, when you'd like to start..." />
-    </label>
-    <button class="btn btn-dark" type="submit">Book a demo <UiIcon name="arrow" /></button>
-    <p class="form-note" role="status">
-      {{ sent ? 'Your email app should open with your details filled in. Just press send.' : 'Submitting opens your email app with these details filled in.' }}
-    </p>
+    <label>{{ t('તમારો પ્રશ્ન', 'Your question') }}<textarea v-model="form.message" required rows="4" /></label>
+    <button class="btn btn-dark" type="submit">{{ t('ઈમેલ એપ ખોલો', 'Open email app') }}</button>
+    <p class="form-note">{{ t('ઈમેલ એપમાંથી સંદેશ મોકલો.', 'Review and send from your email app.') }} {{ email }}</p>
   </form>
 </template>

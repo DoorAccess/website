@@ -1,7 +1,7 @@
 {
   "name": "Shakshat",
   "short_name": "Shakshat",
-  "description": "Face check-in, automatic door unlock and live attendance from one tablet at the door.",
+  "description": "ફેસ સ્કેનથી હાજરી નોંધો અને હાજરીના રિપોર્ટ મેળવો.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FBFAF7",

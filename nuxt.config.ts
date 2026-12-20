@@ -3,7 +3,6 @@ import { site } from './app/data/site'
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
-    '@nuxt/fonts',
     '@nuxt/icon',
     'nuxt-site-config',
     '@nuxtjs/robots',
@@ -17,7 +16,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'en-IN' },
+      htmlAttrs: { lang: 'gu-IN' },
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' },
         { rel: 'manifest', href: '/manifest.webmanifest' },
@@ -32,15 +31,19 @@ export default defineNuxtConfig({
 
   // Canonical URLs, sitemap, robots.txt and structured data all read this.
   site: {
-    url: process.env.NUXT_PUBLIC_SITE_URL,
+    url: process.env.NUXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL
+      : undefined),
     name: site.name,
     description: site.description,
-    defaultLocale: 'en-IN',
+    defaultLocale: 'gu-IN',
   },
 
-  fonts: {
-    families: [{ name: 'Manrope', provider: 'google', weights: ['300 700'], styles: ['normal'], subsets: ['latin'], global: true }],
+  runtimeConfig: {
+    public: { downloadUrl: '', contactEmail: '' },
   },
+
+  sitemap: { exclude: ['/'] },
 
   icon: {
     mode: 'svg',
@@ -50,5 +53,5 @@ export default defineNuxtConfig({
   },
 
   // Every page is rendered to static HTML at build time.
-  nitro: { prerender: { crawlLinks: true, routes: ['/'], failOnError: true } },
+  nitro: { prerender: { crawlLinks: true, routes: ['/gu', '/en'], ignore: [/^\/$/], failOnError: true } },
 })
