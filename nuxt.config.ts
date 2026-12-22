@@ -40,7 +40,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    public: { downloadUrl: '', contactEmail: '' },
+    public: { downloadUrl: '', contactEmail: 'app.sakshat@gmail.com' },
   },
 
   sitemap: { exclude: ['/'] },

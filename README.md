@@ -17,7 +17,7 @@ Use the Node or Vercel Nuxt preset. The localized pages are prerendered. The roo
 
 - `NUXT_PUBLIC_SITE_URL` is the live HTTPS origin for canonical links, social cards, structured data and sitemap. Falls back to the Vercel production domain if provided.
 - `NUXT_PUBLIC_DOWNLOAD_URL` is the official Android download URL. Until set, the buttons open the localized availability page with setup steps.
-- `NUXT_PUBLIC_CONTACT_EMAIL` is the support inbox. Until set, the contact page shows a notice and help links. When configured, the form opens a draft in the visitor's email app.
+- `NUXT_PUBLIC_CONTACT_EMAIL` overrides the default support inbox `app.sakshat@gmail.com`. The form opens a draft in the visitor's email app.
 
 ## Content
 
@@ -29,4 +29,4 @@ Use the Node or Vercel Nuxt preset. The localized pages are prerendered. The roo
 
 ### Legal drafts
 
-Review `app/data/legal.json` in both languages before publishing. Confirm the operator, data handling, deletion scope and timelines including backups. Set NUXT_PUBLIC_CONTACT_EMAIL to a monitored address before building. The Delete Account link opens an email draft for manual review and sending. Verify delivery and the support process separately. Update the Android legal resources from the same copy.
+Review `app/data/legal.ts` in both languages before publishing. Confirm the operator, data handling, deletion scope and timelines including backups. Confirm the support inbox is monitored before building. The Delete Account link opens an email draft for manual review and sending. Verify delivery and the support process separately. Update the Android legal resources from the same copy.
