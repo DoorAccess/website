@@ -56,6 +56,10 @@ const en: Record<LegalSlug, LegalDoc> = {
         body: 'We do not sell personal data or share it for advertising.',
       },
       {
+        heading: 'App diagnostics and usage',
+        body: 'When monitoring is enabled, Google Firebase receives crash reports, app activity, performance timings, installation identifiers, device, network, battery and camera details, and scan outcome categories to help us find errors and improve the app. Crash reports can include coded references to an admin or registered device, office and organisation so support can trace issues. We exclude face images, biometric templates, employee names and passwords from custom monitoring events.',
+      },
+      {
         heading: 'App permissions',
         items: [
           'Camera: to scan faces for enrolment and check-in.',
@@ -257,6 +261,10 @@ const gu: Record<LegalSlug, LegalDoc> = {
           'કાયદો માગે ત્યારે સરકારી સત્તાધિકારીઓ.',
         ],
         body: 'અમે વ્યક્તિગત ડેટા વેચતા નથી અને જાહેરાત માટે શેર કરતા નથી.',
+      },
+      {
+        heading: 'ઍપનો ઉપયોગ અને ભૂલોની તપાસ',
+        body: 'મોનિટરિંગ ચાલુ હોય ત્યારે ભૂલો શોધવા અને ઍપ સુધારવા માટે Google Firebase ને ક્રૅશ રિપોર્ટ, ઍપના ઉપયોગની માહિતી, પ્રક્રિયામાં લાગતો સમય, ઇન્સ્ટોલેશનની ઓળખ, ઉપકરણ, નેટવર્ક, બૅટરી અને કૅમેરાની વિગતો તથા સ્કૅનના પરિણામનો પ્રકાર મોકલાય છે. સમસ્યા શોધવા માટે ક્રૅશ રિપોર્ટમાં એડમિન અથવા નોંધાયેલા ઉપકરણ, ઑફિસ અને સંસ્થાની કોડમાં ફેરવેલી ઓળખ હોઈ શકે છે. અમે મોનિટરિંગ માટે બનાવેલી ઇવેન્ટમાં ચહેરાના ફોટા, બાયોમેટ્રિક નમૂના, કર્મચારીનાં નામ કે પાસવર્ડ મોકલતા નથી.',
       },
       {
         heading: 'એપની પરવાનગીઓ',

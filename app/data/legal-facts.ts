@@ -5,7 +5,7 @@
  */
 export const legalFacts = {
   /** Date shown as "Last updated". Change it whenever the wording changes. */
-  updated: '2026-12-20',
+  updated: '2026-12-22',
   /** Legal name of the company or owner that runs Shakshat. */
   company: null as string | null,
   /** Registered business address. */
